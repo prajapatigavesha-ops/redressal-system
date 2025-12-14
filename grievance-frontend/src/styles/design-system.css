@@ -1,0 +1,713 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ================= BASE BACKGROUNDS ================= */
+  --bg-dark: #0f172a;        /* Main page background (deep slate) */
+  --bg-card: #162033;        /* Cards / panels */
+  --bg-input: #1e293b;       /* Inputs / selects */
+
+  /* ================= PRIMARY BRAND ================= */
+  --primary: #4f6df5;        /* Indigo blue */
+  --primary-hover: #3b5bdb;
+  --secondary: #64748b;      /* Muted slate */
+
+  /* ================= TEXT ================= */
+  --text-main: #e5e7eb;      /* Soft white (easy on eyes) */
+  --text-muted: #94a3b8;    /* Muted grey */
+
+  /* ================= STATUS ================= */
+  --success: #22c55e;        /* Green */
+  --danger: #ef4444;         /* Red */
+  --warning: #f59e0b;        /* Amber */
+
+  /* ================= SPACING ================= */
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+
+  /* ================= BORDERS & RADIUS ================= */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --border-light: #273449;
+
+  /* ================= SHADOWS ================= */
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 35px rgba(0, 0, 0, 0.6);
+
+  /* ================= TRANSITION ================= */
+  --transition-fast: 0.2s ease;
+}
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-input);
+    border-radius: 4px;
+}
+
+
+/* ===============================
+   AUTH (LOGIN / REGISTER)
+================================ */
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: radial-gradient(
+    circle at top,
+    rgba(59, 130, 246, 0.15),
+    transparent 60%
+  );
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2.25rem;
+  border-radius: 16px;
+}
+
+/* Glass effect */
+.glass-card {
+  background: rgba(30, 41, 59, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.auth-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--danger);
+  color: #fecaca;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-footer {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+
+/* Two-column grid inside auth card */
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Input group */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   REGISTER PAGE FIX
+================================ */
+
+.register-page {
+  margin-top: 80px; /* pushes below fixed navbar */
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 700px; /* rectangle card */
+  padding: 2.5rem;
+  border-radius: 14px;
+}
+
+/* Keep glass effect but less tall */
+.register-card.glass-card {
+  background: rgba(17, 21, 26, 0.85);
+}
+
+/* Two-column layout */
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .register-card {
+    max-width: 100%;
+  }
+
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.stat-card {
+  padding: 1.75rem;
+  text-align: center;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.stat-card h2 {
+  font-size: 2.1rem;
+  margin: 0;
+  font-weight: 800;
+}
+
+.stat-card p {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Hover effect */
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  background: rgba(0, 8, 22, 0.06);
+  color: 'black';
+}
+
+/* Responsive behavior */
+@media (max-width: 1024px) {
+  section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  section {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===============================
+   ADMIN DASHBOARD
+================================ */
+
+.admin-page {
+  margin-top: 110px; /* below fixed navbar */
+  padding: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.admin-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.admin-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 3rem 0;
+}
+
+/* GRID */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.75rem;
+}
+
+/* CARD */
+.admin-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* HEADER */
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* STATUS */
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-pill.resolved {
+  background: rgba(22, 163, 74, 0.2);
+  color: #22c55e;
+}
+
+.status-pill.pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+/* DATE */
+.admin-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* TITLE */
+.admin-card-title h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.admin-card-title p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* DESCRIPTION */
+.admin-card-desc {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* META */
+.admin-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ACTIONS */
+.admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* UTIL */
+.text-danger {
+  color: var(--danger);
+}
+
+.btn-success {
+  background: var(--success);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .admin-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+
+
+/* ===== DASHBOARD HEADER ===== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-card {
+  max-width: 600px;
+  margin: 4rem auto;
+  text-align: center;
+  padding: 3rem;
+}
+
+.empty-card p {
+  color: var(--text-muted);
+  margin: 1rem 0 2rem;
+}
+
+/* ===== GRID ===== */
+.complaints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.75rem;
+}
+
+/* ===== COMPLAINT CARD ===== */
+.complaint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+}
+
+/* Top row */
+.complaint-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Status pill */
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-pill.pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.status-pill.resolved {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+/* Date */
+.complaint-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Title */
+.complaint-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Description */
+.complaint-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Meta */
+.complaint-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.complaint-meta span {
+  color: var(--text-main);
+}
+
+.priority-high {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Utility */
+.center-muted {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 3rem;
+}
+
+
+/* ===== DASHBOARD HEADER ===== */
+/* Header spacing fix */
+.dashboard-header.spaced {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* ===== GRID ===== */
+.complaints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.75rem;
+  width: 100%;
+}
+
+/* ===== CARD ===== */
+.complaint-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+}
+
+/* ===== TOP ROW ===== */
+.complaint-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== STATUS ===== */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-resolved {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.status-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+/* ===== TITLE ===== */
+.complaint-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ===== DESCRIPTION ===== */
+.complaint-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* ===== META ===== */
+.complaint-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.complaint-meta span {
+  color: var(--text-main);
+}
+
+.priority-high {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-card {
+  max-width: 600px;
+  margin: 4rem auto;
+  padding: 3rem;
+  text-align: center;
+}
+
+.empty-card p {
+  color: var(--text-muted);
+  margin: 1rem 0 2rem;
+}
+
+/* ===== UTILITY ===== */
+.center-muted {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 3rem;
+}
+
+
+
+
+/* ===== AUTH / FORM LAYOUT ===== */
+.auth-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 110px;
+  padding-top: 3rem;
+}
+
+.auth-card.rectangle-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 2.5rem;
+}
+
+.auth-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+
+/* ============================= */
+/* NEW COMPLAINT PAGE STYLES     */
+/* ============================= */
+
+.new-complaint-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 110px; /* ✅ REQUIRED TOP GAP */
+  padding-bottom: 3rem;
+}
+
+.new-complaint-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 2.5rem;
+}
+
+/* Title */
+.new-complaint-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Subtitle */
+.new-complaint-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Form */
+.new-complaint-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Group */
+.new-complaint-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Submit button */
+.new-complaint-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+
