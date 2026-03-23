@@ -1,10 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Button from "./ui/Button";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleLogout = () => {
     logout();
@@ -16,7 +19,7 @@ export default function Navbar() {
       {/* LEFT SIDE - LOGO */}
       <div className="navbar-left">
         <Link to="/" className="navbar-brand">
-          Grievance Portal
+          {t('navbar.brand')}
         </Link>
       </div>
 
@@ -25,11 +28,12 @@ export default function Navbar() {
         {/* NOT LOGGED IN */}
         {!user && (
           <>
+            <LanguageSwitcher />
             <Link to="/login">
-              <Button variant="secondary">Login</Button>
+              <Button variant="secondary">{t('navbar.login')}</Button>
             </Link>
             <Link to="/register">
-              <Button>Register</Button>
+              <Button>{t('navbar.register')}</Button>
             </Link>
           </>
         )}
@@ -37,13 +41,14 @@ export default function Navbar() {
         {/* STUDENT NAV */}
         {user && user.role === "student" && (
           <>
-            <Link to="/student" className="nav-link">My Complaints</Link>
+            <LanguageSwitcher />
+            <Link to="/student" className="nav-link">{t('navbar.myComplaints')}</Link>
             <Link to="/new">
-              <Button variant="primary" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>+ New</Button>
+              <Button variant="primary" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>{t('navbar.new')}</Button>
             </Link>
-            <div className="badge-role badge-student">Student</div>
+            <div className="badge-role badge-student">{user.name}</div>
             <Button onClick={handleLogout} variant="danger" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
-              Logout
+              {t('navbar.logout')}
             </Button>
           </>
         )}
@@ -51,10 +56,11 @@ export default function Navbar() {
         {/* ADMIN NAV */}
         {user && user.role === "admin" && (
           <>
-            <Link to="/admin" className="nav-link">Dashboard</Link>
-            <div className="badge-role badge-admin">Admin</div>
+            <LanguageSwitcher />
+            <Link to="/admin" className="nav-link">{t('navbar.dashboard')}</Link>
+            <div className="badge-role badge-admin">{t('navbar.admin')}</div>
             <Button onClick={handleLogout} variant="danger" style={{ padding: '8px 16px', fontSize: '0.9rem' }}>
-              Logout
+              {t('navbar.logout')}
             </Button>
           </>
         )}

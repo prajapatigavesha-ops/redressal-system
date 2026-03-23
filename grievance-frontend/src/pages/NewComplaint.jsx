@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { apiRequest } from "../api/api";
 import { useNavigate } from "react-router-dom";
 import Card from "../components/ui/Card";
@@ -11,6 +12,7 @@ export default function NewComplaint() {
   const [category, setCategory] = useState("Academic");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +25,7 @@ export default function NewComplaint() {
       });
       navigate("/student");
     } catch (err) {
-      alert("Failed to submit complaint");
+      alert(t('newComplaint.errorAlert'));
     } finally {
       setLoading(false);
     }
@@ -33,38 +35,38 @@ export default function NewComplaint() {
     <div className="new-complaint-wrapper">
       <Card className="new-complaint-card">
         <h2 className="new-complaint-title text-gradient">
-          Log a New Grievance
+          {t('newComplaint.title')}
         </h2>
 
         <p className="new-complaint-subtitle">
-          Provide accurate details so we can resolve your issue faster
+          {t('newComplaint.subtitle')}
         </p>
 
         <form onSubmit={handleSubmit} className="new-complaint-form">
           <Input
-            label="Subject / Title"
-            placeholder="Brief summary of the issue"
+            label={t('newComplaint.labels.subject')}
+            placeholder={t('newComplaint.placeholders.subject')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
           />
 
           <div className="new-complaint-group">
-            <label className="input-label">Category</label>
+            <label className="input-label">{t('newComplaint.labels.category')}</label>
             <input
               className="input-field"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              placeholder="e.g. Academic, Hostel, Transport"
+              placeholder={t('newComplaint.placeholders.category')}
             />
           </div>
 
           <div className="new-complaint-group">
-            <label className="input-label">Description</label>
+            <label className="input-label">{t('newComplaint.labels.description')}</label>
             <textarea
               className="input-field"
               rows="5"
-              placeholder="Detailed description of your grievance..."
+              placeholder={t('newComplaint.placeholders.description')}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               required
@@ -77,7 +79,7 @@ export default function NewComplaint() {
             isLoading={loading}
             className="new-complaint-btn"
           >
-            Submit Complaint
+            {loading ? t('newComplaint.submitting') : t('newComplaint.submitButton')}
           </Button>
         </form>
       </Card>

@@ -2,24 +2,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* ================= BASE BACKGROUNDS ================= */
-  --bg-dark: #0f172a;        /* Main page background (deep slate) */
-  --bg-card: #162033;        /* Cards / panels */
-  --bg-input: #1e293b;       /* Inputs / selects */
+  /* ================= BASE BACKGROUNDS (LIGHT THEME) ================= */
+  --bg-dark: transparent;
+  /* Let body background show through */
+  --bg-card: rgba(255, 255, 255, 0.85);
+  /* Light glass card */
+  --bg-input: #f1f5f9;
+  /* Light grey input */
 
   /* ================= PRIMARY BRAND ================= */
-  --primary: #4f6df5;        /* Indigo blue */
-  --primary-hover: #3b5bdb;
-  --secondary: #64748b;      /* Muted slate */
+  --primary: #4f6df5;
+  /* Indigo - keeps branding */
+  --primary-hover: #4338ca;
+  /* Darker indigo */
+  --secondary: #64748b;
+  /* Slate */
 
   /* ================= TEXT ================= */
-  --text-main: #e5e7eb;      /* Soft white (easy on eyes) */
-  --text-muted: #94a3b8;    /* Muted grey */
+  --text-main: #0f172a;
+  /* Dark Slate (High contrast) */
+  --text-muted: #475569;
+  /* Medium Slate */
 
   /* ================= STATUS ================= */
-  --success: #22c55e;        /* Green */
-  --danger: #ef4444;         /* Red */
-  --warning: #f59e0b;        /* Amber */
+  --success: #16a34a;
+  /* Green 600 */
+  --danger: #dc2626;
+  /* Red 600 */
+  --warning: #d97706;
+  /* Amber 600 */
 
   /* ================= SPACING ================= */
   --space-sm: 0.75rem;
@@ -29,11 +40,12 @@
   /* ================= BORDERS & RADIUS ================= */
   --radius-sm: 6px;
   --radius-md: 12px;
-  --border-light: #273449;
+  --border-light: #cbd5e1;
+  /* Slate 300 */
 
   /* ================= SHADOWS ================= */
-  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 14px 35px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
   /* ================= TRANSITION ================= */
   --transition-fast: 0.2s ease;
@@ -42,26 +54,26 @@
 
 
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    min-height: 100vh;
-    margin: 0;
-    -webkit-font-smoothing: antialiased;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-dark);
+  background: var(--bg-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--bg-input);
-    border-radius: 4px;
+  background: var(--bg-input);
+  border-radius: 4px;
 }
 
 
@@ -75,11 +87,9 @@ body {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: radial-gradient(
-    circle at top,
-    rgba(59, 130, 246, 0.15),
-    transparent 60%
-  );
+  background: radial-gradient(circle at top,
+      rgba(59, 130, 246, 0.15),
+      transparent 60%);
 }
 
 .auth-card {
@@ -90,12 +100,13 @@ body {
 }
 
 /* Glass effect */
+/* Glass effect */
 .glass-card {
-  background: rgba(30, 41, 59, 0.75);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
 .auth-title {
@@ -180,7 +191,8 @@ body {
 ================================ */
 
 .register-page {
-  margin-top: 80px; /* pushes below fixed navbar */
+  margin-top: 80px;
+  /* pushes below fixed navbar */
   padding: 2rem;
   display: flex;
   justify-content: center;
@@ -188,14 +200,15 @@ body {
 
 .register-card {
   width: 100%;
-  max-width: 700px; /* rectangle card */
+  max-width: 700px;
+  /* rectangle card */
   padding: 2.5rem;
   border-radius: 14px;
 }
 
 /* Keep glass effect but less tall */
 .register-card.glass-card {
-  background: rgba(17, 21, 26, 0.85);
+  /* Inherit global glass style */
 }
 
 /* Two-column layout */
@@ -264,7 +277,8 @@ body {
 ================================ */
 
 .admin-page {
-  margin-top: 110px; /* below fixed navbar */
+  margin-top: 110px;
+  /* below fixed navbar */
   padding: 2rem;
   max-width: 1200px;
   margin-left: auto;
@@ -666,7 +680,8 @@ body {
 .new-complaint-wrapper {
   display: flex;
   justify-content: center;
-  padding-top: 110px; /* ✅ REQUIRED TOP GAP */
+  padding-top: 110px;
+  /* ✅ REQUIRED TOP GAP */
   padding-bottom: 3rem;
 }
 
@@ -709,5 +724,3 @@ body {
   width: 100%;
   margin-top: 0.5rem;
 }
-
-

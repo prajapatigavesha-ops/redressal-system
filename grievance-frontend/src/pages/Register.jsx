@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import Card from "../components/ui/Card";
@@ -18,6 +19,7 @@ export default function Register() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -37,7 +39,7 @@ export default function Register() {
       );
       navigate(formData.role === "admin" ? "/admin" : "/student");
     } catch (err) {
-      setError("Registration failed. Please try again.");
+      setError(t('auth.register.error'));
     } finally {
       setLoading(false);
     }
@@ -46,38 +48,38 @@ export default function Register() {
   return (
     <div className="register-page">
       <Card className="register-card glass-card">
-        <h2 className="auth-title text-gradient">Create Account</h2>
+        <h2 className="auth-title text-gradient">{t('auth.register.title')}</h2>
         <p className="auth-subtitle">
-          Register to access the Grievance Portal
+          {t('auth.register.subtitle')}
         </p>
 
         {error && <div className="auth-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
           <Input
-            label="Full Name"
+            label={t('auth.register.nameLabel')}
             name="name"
-            placeholder="John Doe"
+            placeholder={t('auth.register.nameLabel')}
             value={formData.name}
             onChange={handleChange}
             required
           />
 
           <Input
-            label="Email Address"
+            label={t('auth.register.emailLabel')}
             type="email"
             name="email"
-            placeholder="john@example.com"
+            placeholder={t('auth.register.emailLabel')}
             value={formData.email}
             onChange={handleChange}
             required
           />
 
           <Input
-            label="Password"
+            label={t('auth.register.passwordLabel')}
             type="password"
             name="password"
-            placeholder="Create a password"
+            placeholder={t('auth.register.passwordLabel')}
             value={formData.password}
             onChange={handleChange}
             required
@@ -85,36 +87,37 @@ export default function Register() {
 
           <div className="auth-grid">
             <Input
-              label="Department"
+              label={t('auth.register.deptLabel')}
               name="department"
-              placeholder="e.g. CSE, IT"
+              placeholder={t('auth.register.deptLabel')}
               value={formData.department}
               onChange={handleChange}
             />
 
             <div className="input-group">
-              <label className="input-label">Role</label>
+              <label className="input-label">{t('auth.register.roleLabel')}</label>
               <select
                 name="role"
                 value={formData.role}
                 onChange={handleChange}
                 className="input-field"
               >
-                <option value="student">Student</option>
-                <option value="admin">Admin</option>
+                <option value="student">{t('navbar.student')}</option>
+                <option value="admin">{t('navbar.admin')}</option>
+                <option value="other">{t('navbar.other')}</option>
               </select>
             </div>
           </div>
 
           <Button type="submit" isLoading={loading} className="auth-btn">
-            Register
+            {t('auth.register.submitBtn')}
           </Button>
         </form>
 
         <p className="auth-footer">
-          Already have an account?{" "}
+          {t('auth.register.footerText')}{" "}
           <Link to="/login" className="auth-link">
-            Login
+            {t('auth.register.loginLink')}
           </Link>
         </p>
       </Card>

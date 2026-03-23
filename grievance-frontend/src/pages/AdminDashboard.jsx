@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { apiRequest } from "../api/api";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -6,6 +7,7 @@ import Button from "../components/ui/Button";
 export default function AdminDashboard() {
   const [complaints, setComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   const fetchComplaints = async () => {
     try {
@@ -34,12 +36,12 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-page">
-      <h2 className="admin-title" >Admin Dashboard</h2>
+      <h2 className="admin-title" >{t('adminDashboard.title')}</h2>
 
       {loading ? (
-        <div className="admin-empty">Loading...</div>
+        <div className="admin-empty">{t('common.loading')}</div>
       ) : complaints.length === 0 ? (
-        <div className="admin-empty">No complaints found.</div>
+        <div className="admin-empty">{t('adminDashboard.noComplaints')}</div>
       ) : (
         <div className="admin-grid">
           {complaints.map((c) => (
@@ -58,7 +60,7 @@ export default function AdminDashboard() {
               <div className="admin-card-title">
                 <h3>{c.title}</h3>
                 <p>
-                  By <strong>{c.student?.name || "Unknown"}</strong> (
+                  {t('adminDashboard.by')} <strong>{c.student?.name || "Unknown"}</strong> (
                   {c.student?.department || "N/A"})
                 </p>
               </div>
@@ -71,10 +73,10 @@ export default function AdminDashboard() {
               {/* META */}
               <div className="admin-meta">
                 <span>
-                  Category: <strong>{c.category}</strong>
+                  {t('common.category')}: <strong>{c.category}</strong>
                 </span>
                 <span>
-                  Priority:{" "}
+                  {t('common.priority')}:{" "}
                   <strong
                     className={
                       c.priority === "High" ? "text-danger" : ""
@@ -93,7 +95,7 @@ export default function AdminDashboard() {
                     variant="primary"
                     className="btn-success"
                   >
-                    Resolve
+                    {t('adminDashboard.resolveBtn')}
                   </Button>
                 )}
 
@@ -102,7 +104,7 @@ export default function AdminDashboard() {
                     onClick={() => updateStatus(c._id, "Pending")}
                     variant="danger"
                   >
-                    Reopen
+                    {t('adminDashboard.reopenBtn')}
                   </Button>
                 )}
               </div>

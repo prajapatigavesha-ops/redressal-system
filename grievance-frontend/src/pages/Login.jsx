@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import Card from "../components/ui/Card";
@@ -12,6 +13,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,7 +26,7 @@ export default function Login() {
       if (storedUser?.role === "admin") navigate("/admin");
       else navigate("/");
     } catch (err) {
-      setError(err.message || "Invalid email or password");
+      setError(err.message || t('auth.login.error'));
     } finally {
       setLoading(false);
     }
@@ -33,41 +35,41 @@ export default function Login() {
   return (
     <div className="auth-wrapper">
       <Card className="auth-card glass-card" >
-        <h2 className="auth-title text-gradient">Welcome Back</h2>
+        <h2 className="auth-title text-gradient">{t('auth.login.title')}</h2>
         <p className="auth-subtitle">
-          Login to continue to the Grievance Portal
+          {t('auth.login.subtitle')}
         </p>
 
         {error && <div className="auth-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
           <Input
-            label="Email Address"
+            label={t('auth.login.emailLabel')}
             type="email"
-            placeholder="Enter your email"
+            placeholder={t('auth.login.emailLabel')}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
           <Input
-            label="Password"
+            label={t('auth.login.passwordLabel')}
             type="password"
-            placeholder="Enter your password"
+            placeholder={t('auth.login.passwordLabel')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
 
           <Button type="submit" isLoading={loading} className="auth-btn">
-            Login
+            {t('auth.login.submitBtn')}
           </Button>
         </form>
 
         <p className="auth-footer">
-          Don&apos;t have an account?{" "}
+          {t('auth.login.footerText')}{" "}
           <Link to="/register" className="auth-link">
-            Register
+            {t('auth.login.registerLink')}
           </Link>
         </p>
       </Card>

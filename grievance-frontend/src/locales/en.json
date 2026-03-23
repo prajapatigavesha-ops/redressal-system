@@ -1,0 +1,129 @@
+{
+  "translation": {
+    "common": {
+      "loading": "Loading...",
+      "date": "Date",
+      "status": "Status",
+      "priority": "Priority",
+      "category": "Category",
+      "role": "Role",
+      "actions": "Actions",
+      "guest": "Guest"
+    },
+    "navbar": {
+      "brand": "Grievance Portal",
+      "login": "Login",
+      "register": "Register",
+      "myComplaints": "My Complaints",
+      "new": "+ New",
+      "student": "Student",
+      "admin": "Admin",
+      "other": "Other",
+      "dashboard": "Dashboard",
+      "logout": "Logout"
+    },
+    "home": {
+      "hero": {
+        "title": "Grievance Redressal Portal",
+        "subtitle": "A transparent and accountable system for users to raise grievances and for authorities to resolve them efficiently — inspired by national grievance redressal frameworks."
+      },
+      "stats": {
+        "onlineSubmission": "Online Submission",
+        "grievanceAccess": "Grievance Access",
+        "complaintStatus": "Complaint Status",
+        "roleBasedAccess": "Role-Based Access"
+      },
+      "dashboardPreview": {
+        "title": "Dashboard",
+        "yourProfile": "Your Profile",
+        "loggedInAs": "Logged in as",
+        "student": {
+          "myGrievancesTitle": "My Grievances",
+          "myGrievancesDesc": "View all grievances submitted by you along with their current status and resolution updates.",
+          "viewBtn": "View My Complaints",
+          "submitTitle": "Submit New Grievance",
+          "submitDesc": "Submit issues related to academics, hostel, facilities, examinations, or administration.",
+          "registerBtn": "Register Complaint"
+        },
+        "admin": {
+          "panelTitle": "Administration Panel",
+          "panelDesc": "Monitor all submitted grievances, assign priorities, and update resolution status for transparency and accountability.",
+          "dashboardBtn": "Go to Admin Dashboard"
+        }
+      },
+      "howItWorks": {
+        "title": "How the Grievance System Works",
+        "step1": {
+          "title": "1. Submit Grievance",
+          "desc": "Students submit grievances through an online form with complete details and category selection."
+        },
+        "step2": {
+          "title": "2. Review by Authority",
+          "desc": "Administrators review complaints and take appropriate action based on priority."
+        },
+        "step3": {
+          "title": "3. Status Tracking",
+          "desc": "Students can track grievance status in real time until resolution."
+        }
+      },
+      "footer": "College Grievance Redressal System"
+    },
+    "auth": {
+      "login": {
+        "title": "Welcome Back",
+        "subtitle": "Login to continue to the Grievance Portal",
+        "emailLabel": "Email Address",
+        "passwordLabel": "Password",
+        "submitBtn": "Login",
+        "footerText": "Don't have an account?",
+        "registerLink": "Register",
+        "error": "Invalid email or password"
+      },
+      "register": {
+        "title": "Create Account",
+        "subtitle": "Register to access the Grievance Portal",
+        "nameLabel": "Full Name",
+        "emailLabel": "Email Address",
+        "passwordLabel": "Password",
+        "deptLabel": "Department",
+        "roleLabel": "Role",
+        "submitBtn": "Register",
+        "footerText": "Already have an account?",
+        "loginLink": "Login",
+        "error": "Registration failed. Please try again."
+      }
+    },
+    "studentDashboard": {
+      "title": "My Complaints",
+      "newBtn": "+ New Complaint",
+      "noComplaintsTitle": "No complaints found",
+      "noComplaintsDesc": "You haven’t submitted any grievances yet.",
+      "submitFirstBtn": "Submit your first complaint"
+    },
+    "adminDashboard": {
+      "title": "Admin Dashboard",
+      "noComplaints": "No complaints found.",
+      "by": "By",
+      "resolveBtn": "Resolve",
+      "reopenBtn": "Reopen"
+    },
+    "newComplaint": {
+      "title": "Log a New Grievance",
+      "subtitle": "Provide accurate details so we can resolve your issue faster",
+      "labels": {
+        "subject": "Subject / Title",
+        "category": "Category",
+        "description": "Description"
+      },
+      "placeholders": {
+        "subject": "Brief summary of the issue",
+        "category": "e.g. Academic, Hostel, Transport",
+        "description": "Detailed description of your grievance..."
+      },
+      "submitButton": "Submit Complaint",
+      "submitting": "Submitting...",
+      "successAlert": "Complaint submitted successfully!",
+      "errorAlert": "Failed to submit complaint"
+    }
+  }
+}
